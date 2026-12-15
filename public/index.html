@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Analisi privata di abitudini, attività e recupero."><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; form-action 'none'; base-uri 'none'"><title>Dog Wealth · Demo</title>
+<style>
+:root{color-scheme:light;--bg:#f4f3ee;--panel:#fffefa;--line:#e6ded1;--ink:#202c25;--muted:#606d63;--blue:#46644e;--blue-soft:#eaf2e9;--past:#b8aa96;--orange:#b66b3b;--dark:#172c23;--lime:#d8e6ab;font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}button,select,input{font:inherit}button{cursor:pointer}button:disabled,select:disabled,input:disabled{opacity:.55;cursor:wait}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.top{background:var(--dark);color:#fffefa}.top-inner{max-width:1512px;margin:auto;padding:17px 36px;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{display:flex;align-items:center;font-size:1.13rem;font-weight:720;letter-spacing:-.045em;gap:12px}.brand small{display:block;color:#aabdad;font-size:.66rem;font-weight:500;letter-spacing:.13em;text-transform:uppercase}.mark{width:37px;height:37px;display:grid;place-items:center;background:var(--lime);color:var(--dark);border-radius:11px}.mark svg{width:24px;height:24px}.edition{color:#c6d6c9;font-size:.78rem;display:flex;align-items:center;gap:8px}.edition::before{content:"";width:7px;height:7px;background:var(--lime);border-radius:50%}
+.shell{max-width:1512px;margin:auto;padding:32px 36px 48px;display:grid;grid-template-columns:244px minmax(0,1fr);gap:30px;align-items:start}.sidebar{min-width:0;position:sticky;top:24px}.sidebar-kicker{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 12px 3px}.controls{display:grid;gap:17px;border:1px solid var(--line);background:var(--panel);padding:21px;border-radius:17px}.controls h2{margin:0;font-size:1.08rem;line-height:1.25}.field{display:grid;gap:7px;color:var(--muted);font-size:.77rem;font-weight:650}.controls button,.field input,.field select{min-width:0;width:100%;min-height:44px;border:1px solid #d5dbd1;color:var(--ink);background:#f7f8f3;border-radius:9px;padding:8px 11px}.controls .primary{background:var(--blue);border-color:var(--blue);color:white;font-weight:700;min-height:48px;box-shadow:0 3px 8px #46644e18}.controls .primary:hover:not(:disabled){background:#1d5038}.controls button:not(.primary):hover{background:var(--blue-soft)}.secondary-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}.secondary-actions button{font-size:.77rem;padding:6px 4px;line-height:1.2}.file-hide{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.tag{display:inline-flex;align-items:center;gap:7px;width:fit-content;background:#e8eddf;color:#405a43;font-size:.72rem;font-weight:700;line-height:1.25;padding:7px 10px;border-radius:20px}.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:#789761}.status{font-size:.82rem;color:var(--muted);margin:13px 3px 0;overflow-wrap:anywhere;min-height:1.5rem}.error{color:#a12718}
+.dashboard{min-width:0}.intro{padding:0 0 23px;display:flex;justify-content:space-between;align-items:flex-start;gap:20px}.eyebrow{display:block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);font-weight:750;margin-bottom:8px}h1{font-size:clamp(2rem,4vw,3.35rem);font-weight:650;line-height:1.04;letter-spacing:-.065em;margin:0 0 10px}h2{font-size:1.04rem;letter-spacing:-.035em;margin:0 0 6px;font-weight:700}p{margin:.45em 0;color:var(--muted)}strong{color:inherit}.range{font-size:.86rem;font-variant-numeric:tabular-nums;margin:0}.intro .tag{flex-shrink:0;margin-top:3px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:23px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px 16px;min-width:0;display:flex;flex-direction:column;justify-content:space-between;min-height:130px}.card span,.card small{display:block;color:var(--muted);font-size:.76rem}.card span{font-weight:650}.card b{display:block;font-size:clamp(1.3rem,2.4vw,2.15rem);font-weight:680;line-height:1.25;letter-spacing:-.06em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin:9px 0 4px}.card.accent{background:var(--dark);border-color:var(--dark);color:#f5f8ee}.card.accent b{color:var(--lime)}.card.accent span,.card.accent small{color:#c1d0c3}
+.panel{padding:21px;background:var(--panel);border:1px solid var(--line);border-radius:17px;min-width:0}.panel p{font-size:.84rem}.overview{margin-bottom:20px;padding:19px 21px}.overview h2{margin-bottom:15px}.overview h2 small{color:var(--muted);font-size:.75rem;font-weight:450;margin-left:7px;letter-spacing:0}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.metric-tile{background:#f8f8f3;text-align:left;border:1px solid transparent;border-radius:11px;padding:13px;min-width:0;color:var(--ink);min-height:86px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;position:relative;transition:background .16s,border-color .16s}.metric-tile:hover,.metric-tile[aria-pressed=true]{background:var(--blue-soft);border-color:#86a88a}.metric-tile[aria-pressed=true]::after{content:"";position:absolute;right:11px;top:12px;background:var(--blue);width:6px;height:6px;border-radius:50%}.metric-tile small{display:block;font-size:.74rem;color:var(--muted);padding-right:7px}.metric-tile b{font-size:1.22rem;letter-spacing:-.045em;font-variant-numeric:tabular-nums;font-weight:680;overflow-wrap:anywhere}.metric-tile .metric-delta{font-size:.71rem;color:var(--blue);font-weight:600;line-height:1.2}
+.layout,.bottom{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:15px;margin-bottom:15px}.bottom.equal{grid-template-columns:1fr 1fr}.section-label{font-size:.67rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.73rem;color:var(--muted);margin:9px 0 12px}.legend i{display:inline-block;width:9px;height:9px;background:var(--blue);border-radius:50%;margin-right:5px;vertical-align:1px}.legend .b{background:var(--past)}.legend .points{background:#e2e4da}.plot{overflow:auto;scrollbar-width:thin}.plot svg{display:block;width:100%;min-width:400px;height:auto}.plot circle:hover,.plot circle:focus{r:5;fill-opacity:1}.chart-readout{font-size:.75rem;min-height:2em;color:var(--muted);padding-top:7px}.note{border-left:3px solid #8eaa76;background:#eef3e8;border-radius:0 8px 8px 0;padding:12px 13px;margin:12px 0;color:var(--ink);line-height:1.6}.split{display:grid;gap:15px;margin-top:18px}.bar-label{display:flex;justify-content:space-between;gap:8px;font-size:.77rem}.bar{height:6px;background:#edeee6;border-radius:8px;margin-top:5px;overflow:hidden}.bar i{display:block;height:100%;border-radius:8px}.bar.before i{background:var(--past)}.bar.after i{background:var(--blue)}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,15px);grid-auto-columns:15px;gap:4px;width:max-content}.heat i{border-radius:3px;background:#e2e4da}.heat i.event{border:2px solid var(--orange)}.scroller{overflow:auto;padding:10px 0}.method{font-size:.82rem;border-top:1px solid var(--line);margin-top:14px;padding-top:12px}.method summary{cursor:pointer;font-weight:650}.method code{color:var(--blue);overflow-wrap:anywhere}footer{margin-top:20px;color:var(--muted);font-size:.76rem;border-top:1px solid var(--line);padding-top:14px}.weekplot{display:flex;align-items:end;gap:8px;min-height:158px;overflow:auto;padding-top:7px}.wk{display:grid;grid-template-rows:22px 100px 24px;align-items:end;min-width:43px;flex:1;text-align:center;font-size:.68rem;font-variant-numeric:tabular-nums;color:var(--muted)}.wk b{font-size:.68rem;white-space:nowrap;letter-spacing:-.03em}.wk span{width:100%;height:100%;display:flex;align-items:end;border-bottom:1px solid var(--line)}.wk i{display:block;width:100%;background:var(--past);border-radius:5px 5px 0 0}.wk.after i{background:var(--blue)}.wk.missing i{background:#dadbd2;height:2px!important}.weekday{display:grid;grid-template-columns:repeat(7,minmax(28px,1fr));gap:5px;text-align:center;color:var(--muted);font-size:.75rem;margin-top:20px}.pair{display:flex;justify-content:center;align-items:end;gap:4px;height:103px;margin:0 0 7px;border-bottom:1px solid var(--line)}.pair i{width:30%;min-width:7px;background:var(--past);border-radius:4px 4px 0 0}.pair i:last-child{background:var(--blue)}
+@media(max-width:1150px){.shell{grid-template-columns:210px minmax(0,1fr);gap:20px;padding:26px 24px}.controls{padding:15px}.stats{gap:9px}.card{padding:14px;min-height:112px}.layout{grid-template-columns:1fr}.panel{padding:18px}.bottom.equal{grid-template-columns:1fr 1fr}}@media(max-width:850px){.stats{grid-template-columns:1fr 1fr}.bottom.equal{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.intro{flex-direction:column;gap:8px}.intro .tag{margin:0}.top-inner{padding:14px 24px}}@media(max-width:650px){.shell{display:block;padding:18px 14px 30px}.sidebar{position:static;margin-bottom:24px}.sidebar-kicker{margin-left:2px}.top-inner{padding:12px 16px}.controls{grid-template-columns:1fr 1fr;gap:11px;padding:15px}.controls h2{grid-column:span 2}.controls .primary{align-self:end}.secondary-actions{grid-column:span 2}.status{margin-top:9px}.intro{padding-bottom:17px}.stats{margin-bottom:15px;gap:9px}.card{min-height:105px;padding:13px}.card b{font-size:1.55rem}.overview{margin-bottom:15px}.panel{padding:15px;border-radius:14px}.overview h2 small{display:block;margin:4px 0 0}.metric-tile{padding:11px;min-height:83px}.metric-tile b{font-size:1.1rem}.layout,.bottom{gap:11px;margin-bottom:11px}.edition{font-size:.7rem}.plot svg{min-width:360px}}@media(max-width:365px){.edition{display:none}.controls{grid-template-columns:1fr}.controls h2,.secondary-actions{grid-column:auto}.card b{font-size:1.3rem}.cards{gap:6px}.metric-tile{padding:8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+:root{--bg:#f9f4eb;--panel:#fffdf8;--line:#e6ded1;--ink:#302f26;--muted:#716d60;--blue:#46644e;--blue-soft:#e9eee1;--past:#b8aa96;--orange:#b66b3b;--dark:#314c3b;--lime:#eac58c}
+body{background:var(--bg)}.top{background:transparent;color:var(--ink);border-bottom:1px solid #e6ded1}.top-inner{max-width:1220px;padding:20px 30px}.brand{font-size:1.75rem;text-decoration:none;color:var(--ink);font-weight:780;letter-spacing:-.08em;gap:10px}.brand-accent{color:#688064}.mark{background:#e8e5d4;border-radius:50%;width:40px;height:40px;color:#46644e}.mark svg{width:24px;height:24px}.edition{color:var(--muted);font-size:.82rem}.edition::before{display:none}.shell{display:block;max-width:1220px;padding:24px 30px 45px}.hero{background:#f0e2cc;display:grid;grid-template-columns:1.15fr 1fr;border-radius:28px;overflow:hidden;position:relative;min-height:320px;margin-bottom:32px}.hero-copy{padding:42px 38px;position:relative;z-index:1}.hero .eyebrow{font-size:.68rem;letter-spacing:.18em;color:#646b52;margin-bottom:14px}.hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.6rem,5.4vw,4.7rem);font-weight:400;letter-spacing:-.065em;line-height:1.02;margin-bottom:17px}.hero h1 em{font-weight:400;color:#46644e}.hero p{font-size:1rem;line-height:1.65;max-width:410px;color:#625b4b;margin-bottom:23px}.hero-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.hero-privacy{font-size:.71rem;color:#716b5c}.hero .tag{background:#fbf4e7;color:#665d48;box-shadow:none}.hero .tag::before{background:#9e8d65}.hero-art{position:relative;align-self:stretch;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 70% 40%,#f3dfb9 0,transparent 65%)}.hero-art svg{width:100%;height:auto;max-height:100%;display:block;align-self:flex-end}.hero-art>span{position:absolute;right:18px;bottom:15px;color:#f4e8ce;letter-spacing:.17em;font-size:.57rem;font-weight:650}.filters{margin:0 0 33px;border-bottom:1px solid var(--line);padding:0 0 25px}.filter-head{display:flex;align-items:flex-start;gap:12px;margin:0 0 14px}.step-number{display:inline-grid;place-items:center;min-width:28px;height:28px;background:#e8e6d9;border-radius:50%;color:#52634b;font:600 .7rem/1 system-ui;letter-spacing:0}.filter-head h2{font-size:1.15rem;letter-spacing:-.035em;margin:0}.filter-head p{font-size:.82rem;margin:3px 0 0}.controls{border:0;background:transparent;padding:0;display:grid;grid-template-columns:1.15fr 1.05fr 1.1fr auto;align-items:end;gap:10px}.field{font-size:.76rem}.controls button,.field input,.field select{background:#fffdf8;border-color:#ded5c7;border-radius:12px;min-height:48px}.controls .primary{background:#46644e;min-height:48px;padding:8px 20px;box-shadow:none;border-radius:25px}.secondary-actions{grid-column:1/-1;display:flex;gap:16px;justify-content:flex-end}.secondary-actions button{width:auto;padding:2px 0;background:none;border:0;border-bottom:1px solid #a79e8a;border-radius:0;min-height:22px;color:var(--muted);font-size:.75rem}.status{margin-top:0;font-size:.76rem}.intro{padding-bottom:18px;display:block}.intro .eyebrow{display:flex;align-items:center;gap:8px;letter-spacing:.12em;font-size:.66rem}.intro h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.9rem,3.8vw,2.7rem);font-weight:400;letter-spacing:-.045em;margin:9px 0}.range{font-size:.82rem}.stats{gap:12px;margin-bottom:25px}.card{border-radius:20px;border:1px solid #e8dfd1;background:#fffdf8;padding:20px;min-height:135px}.card b{font-size:clamp(1.5rem,3vw,2.15rem);font-weight:680;letter-spacing:-.065em}.card.accent{background:#e5e9d8;color:#354d3b;border-color:#dbe0cb}.card.accent b{color:#354d3b}.card.accent span,.card.accent small{color:#5d6c53}.card span{font-size:.79rem}.panel{border-radius:24px;border:1px solid #e8dfd1;padding:24px;background:#fffdf8}.panel h2{font-family:Georgia,"Times New Roman",serif;font-size:1.65rem;letter-spacing:-.05em;font-weight:400}.section-label{color:#7a7966;font-size:.64rem;letter-spacing:.13em}.overview{background:transparent;border:0;padding:0;margin:0 0 26px}.overview h2{margin-bottom:3px;font-size:2rem}.overview p{margin:0 0 13px}.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.metric-tile{background:#fffdf8;border:1px solid #e8dfd1;border-radius:16px;padding:16px 16px 14px;min-height:100px;gap:5px}.metric-tile small{font-size:.76rem}.metric-tile b{font-size:1.35rem}.metric-tile .metric-delta{color:#64775b}.metric-tile[aria-pressed=true]{background:#e8ecdf;border-color:#8f9e7f}.layout,.bottom{gap:16px;margin-bottom:16px}.note{background:#eff0e4;border-left-color:#8c9a74}.heat i{border-radius:4px}.plot svg{min-width:390px}.wk i,.pair i{border-radius:5px 5px 0 0}.legend .b{background:var(--past)}
+@media(max-width:850px){.hero{min-height:280px}.hero-copy{padding:28px 25px}.hero-art svg{min-width:300px}.controls{grid-template-columns:1fr 1fr}.secondary-actions{justify-content:flex-start}.stats{grid-template-columns:1fr 1fr}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.bottom.equal{grid-template-columns:1fr}.layout{grid-template-columns:1fr}}
+@media(max-width:600px){.top-inner{padding:15px 17px}.brand{font-size:1.5rem}.mark{width:35px;height:35px}.edition{font-size:.66rem;text-align:right;max-width:110px}.shell{padding:14px 14px 30px}.hero{grid-template-columns:1fr;border-radius:22px;margin-bottom:24px}.hero-copy{padding:25px 22px 10px}.hero h1{font-size:3.3rem}.hero p{font-size:.88rem;margin-bottom:14px}.hero-art{height:180px}.hero-art svg{height:100%;width:100%;max-height:100%;min-width:0}.hero-privacy{display:none}.filters{margin-bottom:23px;padding-bottom:18px}.filter-head h2{font-size:1.02rem}.controls{gap:8px}.controls .primary{padding:8px 10px;font-size:.8rem}.field{font-size:.7rem}.field input,.field select{font-size:.85rem}.secondary-actions{justify-content:flex-start}.status{margin-top:6px}.card{padding:14px;min-height:114px;border-radius:16px}.card b{font-size:1.55rem}.card span,.card small{font-size:.71rem}.stats{gap:9px;margin-bottom:20px}.panel{padding:17px;border-radius:18px}.overview{padding:0}.panel h2{font-size:1.45rem}.overview h2{font-size:1.85rem}.metric-tile{padding:12px;min-height:95px}.metric-tile b{font-size:1.12rem}.metric-tile .metric-delta{font-size:.66rem}.cards{gap:8px}.layout,.bottom{gap:12px;margin-bottom:12px}}
+@media(max-width:360px){.hero h1{font-size:2.7rem}.controls{grid-template-columns:1fr}.secondary-actions{grid-column:auto}.edition{display:none}.card b{font-size:1.35rem}}
+.wellbeing{background:#e8ecdf;border:1px solid #d5ddc8;padding:26px;border-radius:24px;margin:0 0 24px}.wellbeing h2{font:400 clamp(1.7rem,3vw,2.4rem)/1.15 Georgia,serif;letter-spacing:-.04em;margin:8px 0}.wellbeing>p{font-size:.87rem;margin:0 0 17px}.well-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.well-item{border-radius:14px;background:#fffdf8;padding:14px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px;border:1px solid #dfe3d6}.well-item h3{margin:0;font-size:.81rem;font-weight:650;color:#384b37}.well-tag{font-size:.69rem;font-weight:700;color:#5e6459}.well-item.better .well-tag{color:#2d6849}.well-item.watch .well-tag{color:#9a542c}.well-item.context .well-tag{color:#65567b}.well-item b{font-size:1.04rem;letter-spacing:-.03em;overflow-wrap:anywhere}.well-item p{font-size:.76rem;margin:0;line-height:1.45}.well-item small{font-size:.66rem;color:var(--muted);margin-top:auto}.wellbeing .method a{color:var(--blue)}@media(max-width:850px){.well-items{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.wellbeing{padding:16px;border-radius:18px}.well-items{grid-template-columns:1fr}.well-item{padding:12px}}</style></head><body><header class="top"><div class="top-inner"><a class="brand" href="/" aria-label="Dog Wealth"><span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="currentColor"><ellipse cx="7" cy="12" rx="3.1" ry="4.3" transform="rotate(-25 7 12)"/><ellipse cx="13" cy="7" rx="3.2" ry="4.5"/><ellipse cx="20" cy="7" rx="3.2" ry="4.5"/><ellipse cx="26" cy="12" rx="3.1" ry="4.3" transform="rotate(25 26 12)"/><path d="M16 14c-4.8 0-5.3 4-9 7.3C3 25 7 30 12 27.5c2.8-1.6 5.2-1.6 8 0 5 2.5 9-2.5 5-6.2C21.3 18 20.8 14 16 14Z"/></svg></span><span>dog<span class="brand-accent">wealth.</span></span></a><span class="edition">Il tuo diario a quattro zampe</span></div></header>
+<main class="shell">
+<section class="hero">
+<div class="hero-copy"><span class="eyebrow">UNA VITA INSIEME</span><h1>La vita cambia<br>con <em>un cane.</em></h1><p>Più passeggiate, nuove routine, giornate diverse. Scopri come sono cambiate le tue abitudini da quando è arrivato il tuo compagno di avventure.</p><div class="hero-meta"><span class="tag" id="badge">Connessione a Garmin…</span><span class="hero-privacy">DEMO PUBBLICA · Nessun account Garmin collegato.</span></div></div>
+<div class="hero-art" aria-hidden="true"><svg viewBox="0 0 440 280" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grain" width="17" height="19" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".55" fill="#624531" opacity=".18"/><circle cx="12" cy="15" r=".5" fill="#624531" opacity=".12"/></pattern></defs><circle cx="306" cy="102" r="77" fill="#f3cf82"/><path d="M0 206 Q67 143 149 175T313 153Q379 129 440 161V280H0Z" fill="#a2a687"/><path d="M0 242Q95 174 194 216T440 195V280H0Z" fill="#6c8065"/><path d="M0 265Q135 227 247 249T440 236V280H0Z" fill="#465f4d"/><path d="M335 249q-5-42-9-67l-7-40-18 10-13 72-15 26z" fill="#b8794f"/><path d="M158 248c-13-24-11-55 14-75l45-37 12-36 33-19 41 13 23 43-21 48 10 63z" fill="#c88e59"/><path d="M219 110 201 25q-2-9 7-5l56 55M269 77l42-65q6-8 9 2l9 104" fill="#554139"/><path d="m219 85-10-47 34 40m44-1 24-43 5 51" fill="#a77254"/><path d="M217 90q20-25 46-22 33-2 57 29l-4 44-31 31-37 4-35-32z" fill="#cb915c"/><path d="M238 93q-18 23-19 45l29 28 36 7 32-32-3-39-29 12-15 19-16-18z" fill="#4a3a33"/><path d="M249 139q20-16 38 1l4 14q-13 15-24 13-16-2-24-13z" fill="#2c302b"/><path d="M255 146q14-6 28 0l-5 8-11 3-10-5z" fill="#171f1b"/><path d="M229 112q10-6 19 2m39 0q11-7 19-2" stroke="#262b24" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="239" cy="113" r="2" fill="#e1c68b"/><circle cx="296" cy="113" r="2" fill="#e1c68b"/><path d="M226 172q41 24 83-1l-1 13q-43 24-87-1z" fill="#314c3b"/><circle cx="268" cy="192" r="8" fill="#e9b86a"/><path d="M173 207q23-19 42 13l-2 31h-45z" fill="#ac754a"/><path d="M151 247h178l10 33H132z" fill="#465f4d"/><g stroke="#d8d6a5" stroke-width="2" fill="none" stroke-linecap="round"><path d="M44 255v-27m0 16-9-11m9 6 8-12m338 41v-35m0 20 12-11m-12 3-9-14M94 210v-18m0 11-7-8"/></g><rect width="440" height="280" fill="url(#grain)"/></svg><span>COMPAGNI DI STRADA.</span></div>
+</section>
+<div class="filters"><div class="filter-head"><span class="step-number">01</span><div><h2>Quando è iniziata la vostra storia?</h2><p>Scegli il giorno in cui è arrivato il tuo cane e confronta i periodi.</p></div></div><div class="controls">
+<label class="field">Il giorno dell'arrivo<input type="date" id="event"></label>
+<label class="field">Periodo da confrontare<select id="window"><option value="14">14 giorni</option><option value="28">28 giorni</option><option value="39">39 giorni</option><option value="56">56 giorni</option></select></label>
+<label class="field">Cosa vuoi osservare?<select id="metric"></select></label>
+<button class="primary" id="sync">Sincronizza dati demo</button>
+<div class="secondary-actions"><button id="import">Importa JSON</button><button id="demo">Prova demo</button></div>
+<input class="file-hide" id="file" type="file" accept=".json,application/json,text/plain" aria-label="File JSON Garmin" tabindex="-1">
+</div><div class="status" id="status" role="status"></div></div>
+<div class="dashboard">
+<section class="intro"><div><span class="eyebrow"><span class="step-number">02</span> LA VOSTRA NUOVA ROUTINE</span><h2>Prima e dopo il suo arrivo.</h2><p class="range" id="range"></p></div></section>
+<section class="wellbeing" aria-labelledby="well-title"><div class="section-label">IL TUO BENESSERE</div><h2 id="well-title">Dati ancora insufficienti</h2><p id="well-summary" aria-live="polite"></p><div id="well-items" class="well-items"></div><details class="method"><summary>Come leggere questa valutazione</summary><p>Confronto descrittivo delle medie prima e dopo l'arrivo del cane, senza attribuire al cane la causa dei cambiamenti. Almeno il 70% dei giorni deve avere dati in entrambi i periodi. Le soglie per filtrare oscillazioni piccole (500 passi e 10%, 20 minuti di sonno, 3 bpm, 5 ms e 10% HRV, 5 punti per gli indici Garmin) sono scelte dell'app, non soglie cliniche né test di significatività. HRV non è automaticamente migliore se aumenta. Le metriche Garmin sono correlate e non sono voti indipendenti. Nessun punteggio medico o diagnosi; se hai sintomi o cambiamenti persistenti, parlane con un medico.</p><p>Riferimenti: <a href="https://www.cdc.gov/sleep/about/" target="_blank" rel="noopener noreferrer">CDC, sonno</a> · <a href="https://www.garmin.com/en-NZ/garmin-technology/health-science/hrv-status/" target="_blank" rel="noopener noreferrer">Garmin, HRV</a>.</p></details></section><div class="stats" id="stats"></div>
+
+ <section class="panel overview"><div class="section-label">ESPLORA LE TUE ABITUDINI</div><h2>Non solo passeggiate.</h2><p>Movimento, sonno e recupero: seleziona un indicatore per approfondire.</p><div class="cards" id="overview"></div></section>
+ <div class="layout"><section class="panel">
+  <div class="section-label">IL TUO ANDAMENTO</div><h2 id="trend-title">Andamento giornaliero</h2><div class="legend"><span><i class="b"></i>Prima</span><span><i></i>Dopo</span><span>Linea: media mobile 7 giorni</span></div>
+  <div class="plot" id="plot"></div><div class="chart-readout" id="readout" aria-live="polite"></div>
+ </section><section class="panel"><div class="section-label">Confronto</div><h2>Piccole e grandi differenze</h2><div id="insights"></div><div class="split" id="split"></div></section></div>
+ <div class="bottom equal">
+  <section class="panel"><div class="section-label">UNA SETTIMANA ALLA VOLTA</div><h2>Le vostre settimane</h2><p>Medie dei blocchi completi di 7 giorni nei due periodi.</p><div id="weekplot" class="weekplot" aria-label="Medie settimanali"></div></section>
+  <section class="panel"><div class="section-label">RITMI QUOTIDIANI</div><h2>Com’è cambiata la settimana?</h2><p>Confronto per giorno della settimana.</p><div class="weekday" id="weekday"></div></section>
+ </div>
+ <div class="bottom equal">
+  <section class="panel"><div class="section-label">IL CALENDARIO</div><h2>Un giorno alla volta</h2><p>Dal lunedì alla domenica. Più scuro = valore più alto.</p><div class="scroller"><div class="heat" id="heat" aria-label="Calendario dei valori giornalieri"></div></div><div class="legend"><span><i class="points"></i>Grigio chiaro: nessun dato</span><span>Contorno arancione: data di riferimento</span></div></section>
+  <section class="panel"><div class="section-label">TRASPARENZA</div><h2>Copertura e metodo</h2><div id="coverage"></div><details class="method"><summary>Quali file posso importare?</summary><p>Il JSON dei passi della Personal API e quello generato dallo script del progetto. Puoi unire file per data. L’import non invia file al server.</p></details></section>
+ </div>
+ <footer>Area privata. Nessun database: i dati vengono letti su richiesta. Sonno, stress, Body Battery e HRV sono stime del dispositivo, non diagnosi.</footer>
+</div></main>
+<script>
+'use strict';
+const DAY=86400000;
+const metrics={
+ totalSteps:{label:'Passi',unit:'passi',digits:0},
+ sleepMinutes:{label:'Durata del sonno',unit:'min',digits:0},
+ restingHeartRate:{label:'Battito a riposo',unit:'bpm',digits:1},
+ hrvMs:{label:'HRV notturna',unit:'ms',digits:1},
+ sleepScore:{label:'Punteggio sonno',unit:'/100',digits:0},
+ stressAvg:{label:'Stress Garmin',unit:'/100',digits:0},
+ bodyBatteryEnd:{label:'Body Battery a fine giornata',unit:'/100',digits:0},
+ deepSleepMinutes:{label:'Sonno profondo',unit:'min',digits:0},
+ remSleepMinutes:{label:'Sonno REM',unit:'min',digits:0},
+};
+const $=id=>document.getElementById(id);
+const fmt=(x,d=0)=>x==null?'—':new Intl.NumberFormat('it-IT',{maximumFractionDigits:d,useGrouping:'always'}).format(x);
+const iso=d=>new Date(d*DAY).toISOString().slice(0,10);
+function day(s){if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s)||Number(s.slice(0,4))<1900||Number(s.slice(0,4))>2200)return null;const t=Date.parse(s);return Number.isFinite(t)&&iso(t/DAY)===s?t/DAY:null;}
+const dateFmt=new Intl.DateTimeFormat('it-IT',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const shortFmt=new Intl.DateTimeFormat('it-IT',{day:'numeric',month:'short',timeZone:'UTC'});
+const date=d=>dateFmt.format(d*DAY);
+const sd=d=>shortFmt.format(d*DAY);
+const isWeekend=d=>[0,6].includes(new Date(d*DAY).getUTCDay());
+function normalize(payload){
+ const result=new Map();const items=Array.isArray(payload)?payload.flat(3):Array.isArray(payload?.data)?payload.data.flat(3):Array.isArray(payload?.rows)?payload.rows.flat(3):[];
+ for(const item of items){if(!item||typeof item!=='object')continue;const d=day(item.calendarDate||item.date);if(d==null)continue;const record={};
+ for(const k of Object.keys(metrics)){const value=item[k];if(typeof value==='number'&&Number.isFinite(value)&&value>=0&&value<= (k==='totalSteps'?200000:k.endsWith('Minutes')?1440:k==='sleepScore'||k==='stressAvg'||k==='bodyBatteryEnd'?100:500))record[k]=value;}
+ if(Number.isFinite(item.stepGoal)&&item.stepGoal>0&&item.stepGoal<=200000)record.stepGoal=item.stepGoal;
+ if(Object.keys(record).length)result.set(d,{...result.get(d),...record});}
+ return result;
+}
+function demoRows(){const event=Math.floor(Date.now()/86400000)-57;return new Map(Array.from({length:113},(_,i)=>{const shift=i-56;const n=(i*619%2417)/2417;const d=event+shift;return [d,{totalSteps:Math.round(4550+n*2800+(shift>0?2680:0)+(isWeekend(d)?1350:0)+(i%19===0?2400:0)),sleepMinutes:Math.round(395+n*90+(shift>0?13:0)),restingHeartRate:Math.round(54+n*7-(shift>0?1:0)),hrvMs:Math.round(49+n*20+(shift>0?2:0)), sleepScore:Math.round(70+n*18),stressAvg:Math.round(22+n*25),bodyBatteryEnd:Math.round(18+n*31),deepSleepMinutes:Math.round(50+n*30),remSleepMinutes:Math.round(59+n*38),stepGoal:8500}];}).filter((_,i)=>![14,32,49,71,100].includes(i)));}
+function arrDays(start,end){return Array.from({length:end-start+1},(_,i)=>start+i);}
+function summarize(points){const vals=points.map(p=>p.v).filter(Number.isFinite).sort((a,b)=>a-b);const n=vals.length;return {n,avg:n?vals.reduce((s,v)=>s+v,0)/n:null,med:n?(vals[Math.floor((n-1)/2)]+vals[Math.floor(n/2)])/2:null,above:vals.filter(v=>v>=10000).length};}
+let rows=new Map(),sample=false,source='none',event=Math.floor(Date.now()/86400000)-57;
+function setStatus(message,error=false){$('status').textContent=message;$('status').classList.toggle('error',error);}
+function reset(){sample=true;rows=demoRows();event=Math.floor(Date.now()/86400000)-57;$('event').value=iso(event);$('window').value='28';updateMetrics('totalSteps');setStatus('Stai esplorando un esempio. Sincronizza dati demo per scoprire la tua storia.');render();}
+function updateMetrics(wanted){const keys=Object.keys(metrics).filter(k=>[...rows.values()].some(d=>Number.isFinite(d[k])));$('metric').replaceChildren(...keys.map(k=>new Option(metrics[k].label,k)));if(keys.includes(wanted))$('metric').value=wanted;}
+function duration(x){const m=Math.round(x);return (Math.floor(m/60)?Math.floor(m/60)+' h ':'')+(m%60)+' min';}
+function showValue(x,m){return x==null?'—':m.unit==='min'?duration(x):fmt(x,m.digits);}
+function showDetail(x,m){return x==null?'—':showValue(x,m)+(m.unit==='min'?'':' '+m.unit);}
+function showChange(x,m){return x==null?'—':m.unit==='min'?(x>=0?'+':'−')+duration(Math.abs(x)):signed(x,m.digits);}
+function card(label,value,detail,accent=false){return '<div class="card'+(accent?' accent':'')+'"><span>'+label+'</span><b>'+value+'</b><small>'+detail+'</small></div>';}
+const signed=(x,d=0)=>(x>0?'+':'')+fmt(x,d);
+function relative(a,b){return a.avg>0&&b.avg!=null?(b.avg-a.avg)/a.avg*100:null;}
+
+// Descriptive comparison, not a medical scoring model. Thresholds only suppress small changes.
+function wellbeing(rows,pivot,w){
+ const limit=Math.ceil(w*.7);
+ const summary=key=>[summarize(arrDays(pivot-w,pivot-1).map(t=>({v:rows.get(t)?.[key]}))),summarize(arrDays(pivot+1,pivot+w).map(t=>({v:rows.get(t)?.[key]})))];
+ const rules=[
+ ['totalSteps','Movimento',500,1,'Più movimento registrato.','Meno movimento registrato.'],
+ ['sleepMinutes','Durata del sonno',20,0,'La durata media del sonno è più vicina a 7 ore.','La durata media del sonno è più lontana da 7 ore.'],
+ ['sleepScore','Qualità del sonno',5,1,'Il punteggio Garmin è aumentato.','Il punteggio Garmin è diminuito.'],
+ ['restingHeartRate','Battito a riposo',3,-1,'Battito medio a riposo più basso; può riflettere adattamento o altri fattori.','Battito medio a riposo più alto; considera carico, recupero e altri fattori.'],
+ ['hrvMs','Variabilità cardiaca (HRV)',5,0,'HRV media più alta.','HRV media più bassa.'],
+ ['stressAvg','Stress registrato',5,-1,'Lo stress stimato è diminuito.','Lo stress stimato è aumentato.'],
+ ['bodyBatteryEnd','Energia a fine giornata',5,1,'La riserva energetica stimata è maggiore.','La riserva energetica stimata è minore.']
+ ];
+ return rules.map(([key,label,threshold,dir,positive,negative])=>{
+   const [a,b]=summary(key);
+   const item={key,label,a,b,state:'unknown',description:'Servono almeno '+limit+' giorni registrati per ciascun periodo.'};
+   if(a.n<limit||b.n<limit||a.avg==null||b.avg==null)return item;
+   const delta=b.avg-a.avg;
+   item.state='steady';item.description='Nessuna variazione rilevante secondo le soglie descrittive dell’app.';
+   if(key==='sleepMinutes'){
+     const diff=Math.max(0,420-a.avg)-Math.max(0,420-b.avg);
+     if(diff>=threshold){item.state='better';item.description=positive;}
+     else if(diff<=-threshold){item.state='watch';item.description=negative;}
+     else if(Math.abs(delta)>=threshold){item.state='context';item.description='La durata è cambiata: più ore non indicano sempre un sonno migliore.';}
+     if(b.avg<420)item.description+=' Media dopo inferiore a 7 ore, riferimento generale per adulti 18–60 anni.';
+   }else if(key==='hrvMs'){
+     if(Math.abs(delta)>=Math.max(threshold,a.avg*.1)){item.state='context';item.description=(delta>0?positive:negative)+' Da leggere rispetto al tuo intervallo personale Garmin, insieme a sonno e carico di allenamento.';}
+   }else{
+     const cutoff=key==='totalSteps'?Math.max(threshold,a.avg*.1):threshold;
+     if(Math.abs(delta)>=cutoff){item.state=delta*dir>0?'better':'watch';item.description=delta*dir>0?positive:negative;}
+   }
+   return item;
+ });
+}
+function renderWellbeing(pivot,w){
+ const items=wellbeing(rows,pivot,w),valid=items.filter(x=>x.state!=='unknown');
+ const improved=valid.filter(x=>x.state==='better'),watch=valid.filter(x=>x.state==='watch');
+ const heading=!valid.length?'Dati ancora insufficienti':improved.length&&watch.length?'Un quadro misto':improved.length?'Segnali favorevoli nei dati disponibili':watch.length?'Segnali da approfondire':'Nessun cambiamento netto nei dati disponibili';
+ $('well-title').textContent=heading;
+ $('well-summary').textContent=(sample?'Esempio con dati fittizi. ':'')+(valid.length?valid.length+' indicatori confrontabili su '+items.length+'. '+improved.length+' favorevoli, '+watch.length+' da approfondire. Non è un giudizio sullo stato di salute.':'Sincronizza dati demo o scegli un periodo con più dati disponibili.');
+ const labels={better:'Favorevole',watch:'Da approfondire',steady:'Poco variato',context:'Da contestualizzare',unknown:'Dati insufficienti'};
+ $('well-items').replaceChildren(...items.map(item=>{
+   const m=metrics[item.key],box=document.createElement('article');box.className='well-item '+item.state;
+   const title=document.createElement('h3');title.textContent=item.label;
+   const tag=document.createElement('span');tag.className='well-tag';tag.textContent=labels[item.state];
+   const value=document.createElement('b');value.textContent=showDetail(item.a.avg,m)+' → '+showDetail(item.b.avg,m);
+   const desc=document.createElement('p');desc.textContent=item.description;
+   const cov=document.createElement('small');cov.textContent='Copertura: '+item.a.n+'/'+w+' prima · '+item.b.n+'/'+w+' dopo';
+   box.append(title,tag,value,desc,cov);return box;
+ }));
+}
+
+function render(){
+ const k=$('metric').value;if(!metrics[k])return;const m=metrics[k];$('trend-title').textContent=m.label+' · andamento giornaliero';const d=day($('event').value);if(d==null)return;event=d;
+ const w=Number($('window').value);
+ renderWellbeing(d,w);
+ const points=arrDays(d-w,d+w).map(t=>({t,v:rows.get(t)?.[k]??null,goal:rows.get(t)?.stepGoal??null}));
+ const pre=points.filter(p=>p.t<d),post=points.filter(p=>p.t>d);const a=summarize(pre),b=summarize(post);
+ const delta=a.avg==null||b.avg==null?null:b.avg-a.avg,pct=relative(a,b);
+ $('badge').textContent=sample?'Modalità demo · dati fittizi':(source==='garmin'?'Dati sintetici':source==='file'?'Dati importati':'Nessun dato sincronizzato');
+ $('stats').innerHTML=card('Prima del suo arrivo',showValue(a.avg,m),m.unit==='min'?'a notte':m.unit+' / giorno')+card('Da quando è con te',showValue(b.avg,m),m.unit==='min'?'a notte':m.unit+' / giorno',true)+card('Il cambiamento',showChange(delta,m),pct==null?'':signed(pct,1)+'% rispetto a prima')+card('La tua giornata tipica',showValue(b.med,m),'mediana · prima '+showValue(a.med,m));
+ $('range').textContent=sd(d-w)+' – '+sd(d-1)+'  →  '+sd(d+1)+' – '+date(d+w);
+ $('coverage').innerHTML='<p><strong>'+a.n+' su '+w+' giorni prima</strong> · <strong>'+b.n+' su '+w+' dopo</strong></p><p>La data del '+date(d)+' resta fuori dalle statistiche. I giorni mancanti non valgono zero. Media e mediana usano solo le giornate registrate.</p>';
+ const thin=Math.min(a.n,b.n)<Math.ceil(w*.7);
+ const change=pct==null?'Non ci sono abbastanza dati per stimare una variazione percentuale.':'La media è '+(pct>=0?'salita':'scesa')+' del <strong>'+fmt(Math.abs(pct),1)+'%</strong>. '+(a.med!=null&&b.med!=null?((m.unit==='min'?'La notte tipica':'Il giorno tipico')+' passa da <strong>')+showDetail(a.med,m)+'</strong> a <strong>'+showDetail(b.med,m)+'</strong>'+'.':'');
+ $('insights').innerHTML='<p class="note">'+change+'</p>'+(k==='totalSteps'?'<p>Giorni da almeno 10.000 passi: <strong>'+a.above+'/'+a.n+'</strong> prima, <strong>'+b.above+'/'+b.n+'</strong> dopo.</p>':'')+(thin?'<p class="error">Copertura limitata: scegli un periodo più corto o importa altri dati.</p>':'')+(k==='totalSteps'?goalLine(pre,post):'')+'<p>Il confronto non dimostra la causa del cambiamento.</p>';
+ const pairs=[['Feriali',p=>!isWeekend(p.t)],['Weekend',p=>isWeekend(p.t)]].map(([label,f])=>[label,summarize(pre.filter(f)),summarize(post.filter(f))]);
+ const max=Math.max(1,...pairs.flatMap(([,a,b])=>[a.avg||0,b.avg||0]));
+ $('split').innerHTML=pairs.map(([label,a,b])=>'<div><div class="bar-label"><strong>'+label+'</strong><span>'+showValue(a.avg,m)+' → '+showValue(b.avg,m)+'</span></div><div class="bar before"><i style="width:'+100*(a.avg||0)/max+'%"></i></div><div class="bar after"><i style="width:'+100*(b.avg||0)/max+'%"></i></div></div>').join('');
+ draw(points,d,m);
+ drawExtras(pre,post,m);
+ const focusKey=$('overview').contains(document.activeElement)?document.activeElement?.dataset?.metric:null;
+ $('overview').replaceChildren(...Array.from($('metric').options).map(({value:key})=>{
+   const metric=metrics[key],button=document.createElement('button'); const v=summarize(post.map(p=>({v:rows.get(p.t)?.[key]}))).avg;
+   button.className='metric-tile';button.dataset.metric=key;button.type='button';button.setAttribute('aria-pressed',String(key===k));
+   const b=document.createElement('b'),small=document.createElement('small');b.textContent=showDetail(v,metric);small.textContent=metric.label;
+   const earlier=summarize(pre.map(p=>({v:rows.get(p.t)?.[key]})));const change=relative(earlier,{avg:v});const delta=document.createElement('span');delta.className='metric-delta';delta.textContent=change==null?'Confronto non disponibile':signed(change,1)+'% rispetto a prima';button.append(small,b,delta);button.addEventListener('click',()=>{$('metric').value=key;render();});return button;
+ }));
+ if(focusKey)$('overview').querySelector('[data-metric="'+focusKey+'"]')?.focus();
+}
+function goalLine(pre,post){
+ const scored=points=>{const seen=points.filter(p=>Number.isFinite(p.v)&&Number.isFinite(p.goal));return [seen.filter(p=>p.v>=p.goal).length,seen.length];};
+ const a=scored(pre),b=scored(post);
+ return a[1]||b[1]?'<p>Obiettivo Garmin raggiunto: <strong>'+(a[1]?a.join('/'):'—')+'</strong> prima, <strong>'+(b[1]?b.join('/'):'—')+'</strong> dopo.</p>':'';
+}
+function drawExtras(pre,post,m){
+ const weeks=[];for(const [points,after] of [[pre,false],[post,true]]){
+   const offset=after?0:points.length%7;
+   for(let i=offset;i+6<points.length;i+=7){const days=points.slice(i,i+7);const st=summarize(days);weeks.push({d:days[0].t,after,v:st.n>=4?st.avg:null,n:st.n});}
+ }
+ const top=Math.max(1,...weeks.map(w=>w.v||0));
+ $('weekplot').innerHTML=weeks.map(w=>'<div class="wk '+(w.after?'after':'before')+(!Number.isFinite(w.v)?' missing':'')+'" title="'+sd(w.d)+' · '+w.n+'/7 giorni"><b>'+showValue(w.v,m)+'</b><span><i style="height:'+(w.v==null?0:Math.max(3,100*w.v/top))+'%"></i></span>'+sd(w.d)+'</div>').join('');
+ const names=['Lun','Mar','Mer','Gio','Ven','Sab','Dom'];
+ const averages=names.map((label,i)=>[label,...[pre,post].map(p=>summarize(p.filter(x=>(new Date(x.t*DAY).getUTCDay()+6)%7===i)).avg)]);
+ const max=Math.max(1,...averages.flatMap(([,a,b])=>[a||0,b||0]));
+ $('weekday').innerHTML=averages.map(([label,a,b])=>'<div title="'+label+' · prima '+showDetail(a,m)+' · dopo '+showDetail(b,m)+'"><div class="pair"><i style="height:'+(a==null?0:Math.max(2,100*a/max))+'%"></i><i style="height:'+(b==null?0:Math.max(2,100*b/max))+'%"></i></div>'+label+'</div>').join('');
+}
+function draw(points,d,m){
+ const vals=points.map(p=>p.v).filter(Number.isFinite);
+ $('readout').textContent='Passa sui punti o selezionali con Tab per leggere un giorno.';
+ const frag=document.createDocumentFragment(),pad=(new Date(points[0].t*DAY).getUTCDay()+6)%7,maxV=Math.max(1,...vals);
+ for(let i=0;i<pad;i++)frag.append(document.createElement('span'));
+ points.forEach(p=>{const el=document.createElement('i');if(p.v!=null)el.style.background='hsl(146 34% '+(92-60*p.v/maxV)+'%)';if(p.t===d)el.className='event';el.title=date(p.t)+': '+(p.v==null?'nessun dato':showDetail(p.v,m));frag.append(el);});
+ $('heat').replaceChildren(frag);
+ if(!vals.length){$('plot').innerHTML='<p>Nessun valore in questo intervallo.</p>';$('readout').textContent='';return;}
+ const W=720,H=290,L=m.unit==='min'?75:55,R=16,T=22,B=32;
+ const lo=Math.min(...vals),hi=Math.max(...vals);const scaleMin=lo===hi?Math.max(0,lo-1):Math.floor(Math.max(0,lo-(hi-lo)*.12)),scaleMax=hi===lo?hi+1:Math.ceil(hi+(hi-lo)*.13);
+ const x=i=>L+i*(W-L-R)/(points.length-1),y=v=>T+(scaleMax-v)*(H-T-B)/(scaleMax-scaleMin);
+ let markup='<svg viewBox="0 0 '+W+' '+H+'" aria-label="Andamento della metrica selezionata" role="group">';const mid=x(points.findIndex(p=>p.t===d));markup+='<rect x="'+mid+'" y="'+T+'" width="'+(W-R-mid)+'" height="'+(H-T-B)+'" rx="6" fill="#edf0e3"/>';
+ for(let i=0;i<5;i++){const v=scaleMin+(scaleMax-scaleMin)*i/4;markup+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#e6ded1"/><text x="'+(L-8)+'" y="'+(y(v)+4)+'" text-anchor="end" fill="#606d63" font-size="12">'+showValue(v,m)+'</text>';}
+ const eventIndex=points.findIndex(p=>p.t===d);
+ markup+='<line x1="'+x(eventIndex)+'" x2="'+x(eventIndex)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="#b66b3b" stroke-dasharray="4 5"/>';
+ [0,eventIndex,points.length-1].forEach(i=>{markup+='<text x="'+x(i)+'" y="'+(H-8)+'" text-anchor="'+(i===0?'start':i===eventIndex?'middle':'end')+'" fill="#606d63" font-size="12">'+sd(points[i].t)+'</text>';});
+ for(const [from,to,color] of [[0,eventIndex,'#b8aa96'],[eventIndex+1,points.length,'#46644e']]){
+   let path='',started=false;
+   for(let i=from;i<to;i++){const chunk=points.slice(Math.max(from,i-6),i+1).map(p=>p.v).filter(Number.isFinite);
+    if(chunk.length<4||points[i].v==null){started=false;continue;}
+    const v=chunk.reduce((a,b)=>a+b,0)/chunk.length;path+=(started?'L':'M')+x(i).toFixed(2)+' '+y(v).toFixed(2)+' ';started=true;}
+   markup+='<path d="'+path+'" stroke="'+color+'" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+ }
+ points.forEach((p,i)=>{if(p.v!=null){const description=date(p.t)+': '+showDetail(p.v,m);markup+='<circle tabindex="0" data-i="'+i+'" aria-label="'+description+'" cx="'+x(i)+'" cy="'+y(p.v)+'" r="3.1" fill="'+(p.t<d?'#b8aa96':p.t>d?'#46644e':'#b66b3b')+'" fill-opacity=".72"><title>'+description+'</title></circle>';}});
+ $('plot').innerHTML=markup+'</svg>';
+ $('plot').querySelectorAll('circle').forEach(el=>{const show=()=>{$('readout').textContent=el.getAttribute('aria-label');};el.addEventListener('focus',show);el.addEventListener('pointerenter',show);el.addEventListener('click',show);});
+}
+function importData(payload){
+ const incoming=normalize(payload);if(!incoming.size)throw new Error('Nessuna data e metrica riconosciuta nel JSON. Controlla il formato nella sezione Metodo.');
+ const first=sample,selected=$('metric').value;if(first){rows=new Map();sample=false;}source='file';
+ for(const [d,row] of incoming)rows.set(d,{...rows.get(d),...row});
+ updateMetrics(selected);setStatus(incoming.size+' giorni letti · '+rows.size+' giorni nella sessione. Nessun dato inviato.');render();
+}
+$('import').addEventListener('click',()=>$('file').click());
+$('file').addEventListener('change',async()=>{const f=$('file').files[0];if(!f)return;try{if(f.size>8000000)throw new Error('File troppo grande: scegli un JSON fino a 8 MB.');let data;try{data=JSON.parse((await f.text()).replace(/^\uFEFF/,''));}catch{throw new Error('Il file non è un JSON valido.');}importData(data);}catch(e){setStatus(e.message,true);}finally{$('file').value='';}});
+$('demo').addEventListener('click',reset);
+async function syncGarmin(){
+ if($('sync').disabled)return;
+ const pivot=day($('event').value), span=Number($('window').value);
+ if(pivot===null){setStatus('Scegli prima una data di riferimento.',true);return;}
+ const start=iso(pivot-span),end=iso(pivot+span),btn=$('sync');
+ const selected=$('metric').value;
+ const locked=['event','window','metric','import','demo','file'];
+ locked.forEach(id=>$(id).disabled=true);btn.disabled=true;btn.textContent='Sincronizzazione…';
+ setStatus('Genero dati sintetici per il periodo selezionato.');
+ if(source==='none')$('badge').textContent='Sincronizzazione Garmin…';
+ try{
+   const res=await fetch('/api/garmin?'+new URLSearchParams({start,end}),{headers:{'X-Dog-Wealth':'dashboard'},cache:'no-store'});
+   const payload=await res.json();
+   if(!res.ok)throw new Error(payload.error||'Risposta Garmin non disponibile.');
+   const incoming=normalize(payload);
+   if(!incoming.size)throw new Error('Garmin non ha restituito metriche utilizzabili nel periodo scelto.');
+   if(sample||source!=='garmin')rows=new Map();
+   for(const [d,row] of incoming)rows.set(d,{...rows.get(d),...row});
+   source='garmin';sample=true;updateMetrics(selected);
+   const failures=(payload.partialMetrics||[]).map(k=>metrics[k]?.label).filter(Boolean);
+   setStatus(incoming.size+' giorni di dati sintetici ricevuti dal backend.'+(failures.length?' Risposta parziale per: '+failures.join(', ')+'.':''),failures.length>0);
+   render();
+ }catch(e){setStatus(e.message+' Puoi riprovare con Sincronizza dati demo.',true);if(source==='none')$('badge').textContent='Garmin non sincronizzato';}
+ finally{locked.forEach(id=>$(id).disabled=false);btn.disabled=false;btn.textContent='Sincronizza dati demo';}
+}
+$('sync').addEventListener('click',syncGarmin);
+['event','window','metric'].forEach(id=>$(id).addEventListener('change',render));
+// Start with an empty dashboard: synthetic data is shown only by explicit demo selection.
+$('event').value=iso(event);$('window').value='28';
+$('metric').replaceChildren(...Object.keys(metrics).map(k=>new Option(metrics[k].label,k)));
+$('metric').value='totalSteps';render();syncGarmin();
+</script></body></html>
